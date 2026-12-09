@@ -1,5 +1,7 @@
 # Studio One Templates
 
+The first finished session is [SU Gunnr Vocal Starter](SU%20Gunnr%20Vocal%20Starter/README.md).
+
 Keep reusable Studio One session and template formats here. Add a separate folder or document for each template or workflow, with a clear name.
 
 For each template, record:
@@ -11,3 +13,5 @@ For each template, record:
 - Related plugin inventory entries in [`../plugins/`](../plugins/)
 - Relevant production ideas in [`../theory/`](../theory/)
 - Setup notes, limitations, and changes over time
+
+The general recording and mix baseline is [SU Baseline Recording and Mix](SU%20Baseline%20Recording%20and%20Mix/README.md).

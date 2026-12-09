@@ -1,0 +1,10 @@
+# Studio One recovery history is local backup data. The .song file is the shareable project.
+templates/**/History/
+tasks/studio-one-mcp-compatibility/.obsidian/
+# Keep the original local starter intact; publish its anonymized shareable copy.
+templates/SU Gunnr Vocal Starter/SU Gunnr Vocal Starter.song
+# Keep the raw transcript text local; publish the linked research summary instead.
+theory/chapter-1-why-compress-reverb-transcript.txt
+# These are separate upstream checkouts. Their changes are captured as patches in tasks/.
+/tools/studio-one-mcp/
+/tools/StudioOneMcp/
