@@ -2,6 +2,11 @@
 
 This is a reusable Studio One song starter built from transcript-backed workflow ideas in the [Gunnr research note](../../theory/gunnr-how-to-sound-transcript-research.md). The shareable native song is [SU Gunnr Vocal Starter Shareable.song](SU%20Gunnr%20Vocal%20Starter%20Shareable.song). The original local project remains untouched.
 
+## Changes made
+
+- No routing or insert changes were made in this pass. This remains a minimal five-track recording starter, separate from the fuller baseline and Waves Favorites mix template.
+- Kept its serial Analog Delay and Room Reverb on the ad-lib track. Those are inserts, not shared return sends, so they do not follow the mix-bus return routing used by the other templates.
+
 ## Session setup
 
 - Studio One Professional 4.6.2.58729

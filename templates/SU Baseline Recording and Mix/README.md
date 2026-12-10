@@ -2,7 +2,11 @@
 
 This is the general starting blueprint that combines the repeated session, recording, gain, balance, and effects ideas in the saved theory notes. It is a practical default for Studio One Professional 4.6.2, not a universal mix recipe and not a claim about one engineer's exact settings.
 
-![Template structure preview](structure-preview.png)
+## Changes made
+
+- Vocal room and delay returns now feed `MIX BUS` directly, bypassing the dry `BUS VOCALS` subgroup.
+- `BUS VOCALS` remains the fader for the dry vocal stem; `BUS MUSIC` controls the beat and music returns; both feed `MIX BUS`.
+- Updated the offline builder, validator expectations, signal-flow notes, and routing checklist to match the direct vocal-return path.
 
 ## Files
 
@@ -23,26 +27,26 @@ The template uses Studio One native effects already confirmed in the local start
 | Channel | Purpose | Routes to | Inserts and sends |
 | --- | --- | --- | --- |
 | 01 RAW LEAD - RECORD DRY | Capture the clean lead and preserve the source | BUS VOCALS | No inserts or sends |
-| 02 LEAD FX - COPY HERE | Copy the lead here for tuning and processing | BUS VOCALS | Pro EQ â†’ Compressor â†’ DeEsser Mono; room and tempo-delay sends off |
+| 02 LEAD FX - COPY HERE | Copy the lead here for tuning and processing | BUS VOCALS | Pro EQ → Compressor → DeEsser Mono; room and tempo-delay sends off |
 | 03 DOUBLES - PACKING | Record or copy doubles separately | BUS VOCALS | Room and tempo-delay sends off |
 | 04 AD-LIBS - THROWS | Keep ad-libs and throws separate | BUS VOCALS | Room and tempo-delay sends off |
 | 05 BEAT - IMPORT HERE | Import the stereo instrumental | BUS MUSIC | Music room and tempo-delay sends off |
-| R VOX ROOM | Shared room space for vocal layers | BUS VOCALS | Room Reverb, wet return |
-| D VOX TEMPO | Shared tempo-synced delay for vocal layers | BUS VOCALS | Beat Delay, wet return |
+| R VOX ROOM | Shared room space for vocal layers | MIX BUS | Room Reverb, wet return |
+| D VOX TEMPO | Shared tempo-synced delay for vocal layers | MIX BUS | Beat Delay, wet return |
 | R MUSIC ROOM | Shared room space for music elements | BUS MUSIC | Room Reverb, wet return |
 | D MUSIC TEMPO | Shared tempo-synced delay for music elements | BUS MUSIC | Beat Delay, wet return |
-| BUS VOCALS | Controls vocal layers and their effect returns as one stem | MIX BUS | Empty |
+| BUS VOCALS | Controls dry vocal layers as one stem | MIX BUS | Empty |
 | BUS MUSIC | Controls beat and its effect returns as one stem | MIX BUS | Empty |
 | MIX BUS | Sum of the vocal and music stems | Main | Empty |
 
 Signal flow:
 
 Raw lead, Lead FX, Doubles, and Ad-libs -> BUS VOCALS -> MIX BUS -> Main.
-Vocal room and delay returns -> BUS VOCALS.
+Vocal room and delay returns -> MIX BUS, bypassing BUS VOCALS.
 Beat -> BUS MUSIC -> MIX BUS -> Main.
 Music room and delay returns -> BUS MUSIC.
 
-FX sends are created but bypassed. Enable a send only when it helps the part, then set its level while listening in context. The returns are wet so the send amount controls the effect balance. Keep the raw recording track dry. If monitoring through a processed path, monitor only one vocal path at a time to avoid hearing a doubled live signal.
+FX sends are created but bypassed. Enable a send only when it helps the part, then set its level while listening in context. Vocal FX returns go directly to MIX BUS, so BUS VOCALS controls the dry vocal stem while the effect returns are balanced independently. Music returns stay on BUS MUSIC. The returns are wet so the send amount controls the effect balance. Keep the raw recording track dry. If monitoring through a processed path, monitor only one vocal path at a time to avoid hearing a doubled live signal.
 
 ## Use procedure
 
@@ -59,7 +63,7 @@ FX sends are created but bypassed. Enable a send only when it helps the part, th
 
 - Confirm the intended input and record-monitor path before recording.
 - Keep the raw lead separate and dry; only the copied lead has the starter insert chain.
-- Confirm that all source tracks route through the correct stem bus and that each effect return routes back to its matching stem bus.
+- Confirm that vocal source tracks route through BUS VOCALS, vocal effect returns route directly to MIX BUS, and music sources and returns route through BUS MUSIC.
 - Turn on only the sends that serve the arrangement; check vocal intelligibility, delay repeats, low-end buildup, harshness, and peaks.
 - Compare processing at matched levels, then recheck fader balance, reference level, quiet playback, and mono/translation.
 - Save a new version before making a genre or artist-specific variant.
@@ -77,4 +81,4 @@ These notes retain the transcript-derived source material, including timestamps 
 
 ## Validation limits
 
-Generated headlessly by adapting the existing Studio One 4.6.2 starter and the installed Studio One 4 factory channel structures. The archive, XML, track names, plugin references, sends, and routing were checked offline. Studio One was not opened, and no recording or mix was auditioned; host loading and sound quality therefore remain unconfirmed.
+Generated by adapting the existing Studio One 4.6.2 starter and its installed factory channel structures. The archive, XML, track names, plugin references, sends, and routing were checked offline. The vocal effect returns were also confirmed on the Studio One mixer as direct outputs to MIX BUS. No vocal recording or mix was auditioned, so sound quality and artist-specific settings remain unconfirmed.

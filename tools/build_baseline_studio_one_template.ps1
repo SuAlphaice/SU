@@ -349,8 +349,8 @@ foreach ($spec in $busSpecs) {
 }
 
 $fxSpecs = @(
-    @{ Label = 'R VOX ROOM'; Color = 'FF6E92D8'; Source = $roomSource; Bus = 'BUS VOCALS'; Type = 'Room' },
-    @{ Label = 'D VOX TEMPO'; Color = 'FFB086D5'; Source = $delaySource; Bus = 'BUS VOCALS'; Type = 'Delay' },
+    @{ Label = 'R VOX ROOM'; Color = 'FF6E92D8'; Source = $roomSource; Bus = 'MIX BUS'; Type = 'Room' },
+    @{ Label = 'D VOX TEMPO'; Color = 'FFB086D5'; Source = $delaySource; Bus = 'MIX BUS'; Type = 'Delay' },
     @{ Label = 'R MUSIC ROOM'; Color = 'FF55A7C7'; Source = $roomSource; Bus = 'BUS MUSIC'; Type = 'Room' },
     @{ Label = 'D MUSIC TEMPO'; Color = 'FFB08B5A'; Source = $delaySource; Bus = 'BUS MUSIC'; Type = 'Delay' }
 )
@@ -481,22 +481,22 @@ The template uses Studio One native effects already confirmed in the local start
 | 03 DOUBLES - PACKING | Record or copy doubles separately | BUS VOCALS | Room and tempo-delay sends off |
 | 04 AD-LIBS - THROWS | Keep ad-libs and throws separate | BUS VOCALS | Room and tempo-delay sends off |
 | 05 BEAT - IMPORT HERE | Import the stereo instrumental | BUS MUSIC | Music room and tempo-delay sends off |
-| R VOX ROOM | Shared room space for vocal layers | BUS VOCALS | Room Reverb, wet return |
-| D VOX TEMPO | Shared tempo-synced delay for vocal layers | BUS VOCALS | Beat Delay, wet return |
+| R VOX ROOM | Shared room space for vocal layers | MIX BUS | Room Reverb, wet return |
+| D VOX TEMPO | Shared tempo-synced delay for vocal layers | MIX BUS | Beat Delay, wet return |
 | R MUSIC ROOM | Shared room space for music elements | BUS MUSIC | Room Reverb, wet return |
 | D MUSIC TEMPO | Shared tempo-synced delay for music elements | BUS MUSIC | Beat Delay, wet return |
-| BUS VOCALS | Controls vocal layers and their effect returns as one stem | MIX BUS | Empty |
+| BUS VOCALS | Controls dry vocal layers as one stem | MIX BUS | Empty |
 | BUS MUSIC | Controls beat and its effect returns as one stem | MIX BUS | Empty |
 | MIX BUS | Sum of the vocal and music stems | Main | Empty |
 
 Signal flow:
 
 Raw lead, Lead FX, Doubles, and Ad-libs -> BUS VOCALS -> MIX BUS -> Main.
-Vocal room and delay returns -> BUS VOCALS.
+Vocal room and delay returns -> MIX BUS, bypassing BUS VOCALS.
 Beat -> BUS MUSIC -> MIX BUS -> Main.
 Music room and delay returns -> BUS MUSIC.
 
-FX sends are created but bypassed. Enable a send only when it helps the part, then set its level while listening in context. The returns are wet so the send amount controls the effect balance. Keep the raw recording track dry. If monitoring through a processed path, monitor only one vocal path at a time to avoid hearing a doubled live signal.
+FX sends are created but bypassed. Enable a send only when it helps the part, then set its level while listening in context. Vocal FX returns go directly to MIX BUS, so BUS VOCALS controls the dry vocal stem while the effect returns are balanced independently. Music returns stay on BUS MUSIC. The returns are wet so the send amount controls the effect balance. Keep the raw recording track dry. If monitoring through a processed path, monitor only one vocal path at a time to avoid hearing a doubled live signal.
 
 ## Use procedure
 
@@ -513,7 +513,7 @@ FX sends are created but bypassed. Enable a send only when it helps the part, th
 
 - Confirm the intended input and record-monitor path before recording.
 - Keep the raw lead separate and dry; only the copied lead has the starter insert chain.
-- Confirm that all source tracks route through the correct stem bus and that each effect return routes back to its matching stem bus.
+- Confirm that vocal source tracks route through BUS VOCALS, vocal effect returns route directly to MIX BUS, and music sources and returns route through BUS MUSIC.
 - Turn on only the sends that serve the arrangement; check vocal intelligibility, delay repeats, low-end buildup, harshness, and peaks.
 - Compare processing at matched levels, then recheck fader balance, reference level, quiet playback, and mono/translation.
 - Save a new version before making a genre or artist-specific variant.

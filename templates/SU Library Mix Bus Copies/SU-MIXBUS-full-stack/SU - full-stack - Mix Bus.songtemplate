@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DocumentTemplate>
+	<Attribute id="Document:Title" value="SU - full-stack - Mix Bus" />
+	<Attribute id="Document:Description" value="Review copy of full-stack. Adds a final MIX BUS before Main; existing nested routes and plugin settings are preserved. Studio One 4.6.2." />
+	<Attribute id="Document:Template" value="SU - full-stack - Mix Bus.data" />
+</DocumentTemplate>
