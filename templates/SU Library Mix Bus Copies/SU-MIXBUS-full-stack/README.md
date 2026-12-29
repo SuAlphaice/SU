@@ -1,8 +1,13 @@
 # SU - full-stack - Mix Bus
 
-Review copy derived from your installed Studio One template **full-stack**. The installed original template was not changed. This copy is for Studio One 4.6.2 and includes a .song project, .data archive, and .songtemplate descriptor.
+This Studio One 4.6.2 package includes a `.song` project, a `.data` archive and a `.songtemplate` descriptor. The public package includes the current Full-stack routing and embedded plug-in presets. Its media pool is empty and its artist metadata is generic.
 
-## Changes made to this copy
+## Current updates
+
+- [print-efx bus, routing and send levels](print-efx-update.md)
+- [Vox Pitched tracks, delays and tuning guide](vocal-thickening-update.md)
+
+## Original mix bus changes
 
 - Added a neutral MIX BUS routed to Main.
 - Routed every non-reference channel that previously fed Main through MIX BUS. Existing routes between vocals, instruments, group buses, and nested effect buses remain intact.
@@ -11,7 +16,7 @@ Review copy derived from your installed Studio One template **full-stack**. The 
 
 This makes the final mix bus easy to control while allowing vocal effect returns to bypass a vocal subgroup when their existing routing sends them there. All changes are routing-only; no audio was supplied for listening or level calibration.
 
-## Observed channel organization
+## Original channel organization
 
 | Channel | Type | Route (before → after when changed) | Inserts | Sends |
 | --- | --- | --- | --- | --- |
