@@ -2,6 +2,8 @@
 
 Reusable starters in this folder include [SU Gunnr Vocal Starter](SU%20Gunnr%20Vocal%20Starter/README.md), the general [SU Baseline Recording and Mix](SU%20Baseline%20Recording%20and%20Mix/README.md), and its [Waves Favorites vocal version](SU%20Baseline%20Recording%20and%20Mix%20-%20Waves%20Favorites/README.md).
 
+The [Vocal Thickening Agent playbook](vocal-thickening-agent.md) describes an eight-copy, panned and detuned vocal thickening workflow. Track-level scaffolding can be stored in templates; event-level Tune values are applied after a lead event is copied into the tracks.
+
 Keep reusable Studio One session and template formats here. Add a separate folder or document for each template or workflow, with a clear name.
 
 For each template, record:
